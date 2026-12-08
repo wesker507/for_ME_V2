@@ -1,0 +1,41 @@
+name: Build Conan Subtitle Index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build full subtitle index
+        run: npm run build
+
+      - name: Verify index
+        run: |
+          node -e 'const i=require("./data/index.json"); if(i.source!=="github" || Object.keys(i.entries).length<200) process.exit(1); console.log("Indexed episodes:",Object.keys(i.entries).length)'
+
+      - name: Save index to GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/index.json
+          if git diff --cached --quiet; then
+            echo "Index already current"
+          else
+            git commit -m "Update full Conan subtitle index"
+            git push origin HEAD:main
+          fi
