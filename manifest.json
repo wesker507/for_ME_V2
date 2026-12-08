@@ -1,0 +1,10 @@
+{
+  "id": "com.conan.arabic.subtitle.repository.v2",
+  "version": "2.0.0",
+  "name": "Conan Arabic Subtitles V2",
+  "description": "Arabic subtitles for Detective Conan. TV-friendly UTF-8 SRT and original subtitle formats; no video streams.",
+  "resources": [{"name":"subtitles","types":["series"],"idPrefixes":["tt0131179","anilist:235"]}],
+  "types": ["series"],
+  "idPrefixes": ["tt0131179","anilist:235"],
+  "catalogs": []
+}
